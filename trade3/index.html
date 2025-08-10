@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-TRADER PORTAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #0ff0fc;
+            --neon-purple: #9600ff;
+            --neon-pink: #ff00f7;
+            --matrix-green: #00ff41;
+            --cyber-yellow: #f5d300;
+            --dark: #05010a;
+            --darker: #020005;
+            --text: #e0e0ff;
+            --error: #ff2a5f;
+            --success: #00ff88;
+            --glow: 0 0 10px rgba(15, 240, 252, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(150, 0, 255, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(15, 240, 252, 0.15) 0%, transparent 25%);
+            overflow-x: hidden;
+        }
+
+        /* Futuristic scanlines overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(5, 1, 10, 0.8) 50%, 
+                transparent 50%),
+                linear-gradient(90deg, 
+                rgba(255, 0, 247, 0.03) 0%, 
+                rgba(255, 0, 247, 0.01) 50%, 
+                rgba(255, 0, 247, 0.03) 100%);
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(5, 1, 10, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(150, 0, 255, 0.3);
+            border: 1px solid rgba(15, 240, 252, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            z-index: 1;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            z-index: -1;
+            border-radius: 16px;
+            animation: borderGlow 4s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: blur(5px); opacity: 0.7; }
+            50% { filter: blur(7px); opacity: 0.4; }
+            100% { filter: blur(5px); opacity: 0.7; }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(15, 240, 252, 0.3);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent);
+            animation: titleUnderline 3s ease infinite;
+        }
+
+        @keyframes titleUnderline {
+            0% { background-position: -100% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: var(--neon-blue);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            border-radius: 8px;
+            background: rgba(15, 240, 252, 0.05);
+            color: var(--text);
+            font-size: 16px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: var(--glow);
+            background: rgba(15, 240, 252, 0.1);
+        }
+
+        input::placeholder {
+            color: rgba(224, 224, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            color: var(--darker);
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 0 15px rgba(15, 240, 252, 0.5);
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(15, 240, 252, 0.8);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:disabled {
+            background: rgba(15, 240, 252, 0.1);
+            color: rgba(224, 224, 255, 0.5);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        button:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+
+        .error {
+            background-color: rgba(255, 42, 95, 0.2);
+            color: var(--error);
+            border-left: 3px solid var(--error);
+        }
+
+        .success {
+            background-color: rgba(0, 255, 136, 0.2);
+            color: var(--success);
+            border-left: 3px solid var(--success);
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .wallet-address {
+            background: rgba(15, 240, 252, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            word-break: break-all;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            letter-spacing: 1px;
+            border: 1px solid rgba(15, 240, 252, 0.3);
+            position: relative;
+            color: var(--neon-blue);
+        }
+
+        .wallet-address::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(15, 240, 252, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .wallet-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(150, 0, 255, 0.3);
+            border: 2px solid rgba(15, 240, 252, 0.3);
+            position: relative;
+        }
+
+        .wallet-image::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.7;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .wallet-image img {
+            width: 90%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid rgba(15, 240, 252, 0.5);
+        }
+
+        .eth-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px 0;
+            font-size: 28px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyber-yellow);
+        }
+
+        .eth-info img {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 5px var(--cyber-yellow));
+        }
+
+        .eth-info span {
+            margin-left: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(245, 211, 0, 0.5);
+        }
+
+        .gas-fee {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 20px;
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Loading animation */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(15, 240, 252, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--neon-blue);
+            border-bottom-color: var(--neon-purple);
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .loading-spinner::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 5px solid transparent;
+            border-radius: 50%;
+            border-top-color: var(--neon-pink);
+            border-bottom-color: var(--matrix-green);
+            animation: spinReverse 2s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            to { transform: rotate(-360deg); }
+        }
+
+        .loading-text {
+            font-size: 20px;
+            margin-top: 20px;
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .loading-text::after {
+            content: "...";
+            position: absolute;
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: "."; }
+            40% { content: ".."; }
+            60%, 100% { content: "..."; }
+        }
+
+        .onboard-success {
+            text-align: center;
+            font-size: 28px;
+            margin-top: 30px;
+            color: var(--matrix-green);
+            display: none;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+            position: relative;
+        }
+
+        .onboard-success::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--matrix-green), transparent);
+            animation: successUnderline 2s ease infinite;
+        }
+
+        @keyframes successUnderline {
+            0% { transform: scaleX(0); opacity: 0; }
+            50% { transform: scaleX(1); opacity: 1; }
+            100% { transform: scaleX(0); opacity: 0; }
+        }
+
+        /* Binary code animation in background */
+        .binary-code {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .binary-digit {
+            position: absolute;
+            color: var(--matrix-green);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .wallet-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Binary code animation -->
+    <div class="binary-code" id="binaryCode"></div>
+
+    <!-- Login View -->
+    <div class="container view active" id="loginView">
+        <h1>NEO-TRADER LOGIN</h1>
+        <div class="form-group">
+            <label for="username">AGENT ID</label>
+            <input type="text" id="username" placeholder="ENTER AGENT ID">
+        </div>
+        <div class="form-group">
+            <label for="password">ACCESS CODE</label>
+            <input type="password" id="password" placeholder="ENTER CRYPTO KEY">
+        </div>
+        <button id="loginBtn">AUTHENTICATE</button>
+        <div id="loginMessage" class="message"></div>
+    </div>
+
+    <!-- Onboard View -->
+    <div class="container view" id="onboardView">
+        <h1>AGENT ONBOARDING</h1>
+        <div class="form-group">
+            <label for="fullName">FULL DESIGNATION</label>
+            <input type="text" id="fullName" placeholder="ENTER FULL DESIGNATION">
+        </div>
+        <div class="form-group">
+            <label for="email">NEURAL LINK</label>
+            <input type="email" id="email" placeholder="ENTER NEURAL LINK ID">
+        </div>
+        <div class="form-group">
+            <label for="phone">COMM CHANNEL</label>
+            <input type="tel" id="phone" placeholder="ENTER QUANTUM FREQUENCY">
+        </div>
+        <button id="onboardBtn">INITIATE ONBOARDING</button>
+        <div id="onboardMessage" class="message"></div>
+    </div>
+
+    <!-- Wallet View -->
+    <div class="container view" id="walletView">
+        <div class="wallet-image">
+            <img src="IMG_2258.jpeg" alt="Quantum Wallet">
+        </div>
+        <h2>QUANTUM WALLET ADDRESS</h2>
+        <div class="wallet-address">
+            0x40f6A0C9c272D592Dd8D495F0576621CD2fDcb0a
+        </div>
+        <p style="text-align: center; margin-bottom: 25px; opacity: 0.8; font-style: italic;">
+            [ SECURE CRYPTO ASSET TRANSFER PORTAL ]
+        </p>
+        <div class="eth-info">
+            <img src="IMG_2258.jpeg" width="40" height="40" alt="ETH">
+            <span>0.75 QETH</span>
+        </div>
+        <div class="gas-fee">
+            QUANTUM FEE: $99.99
+        </div>
+        <button id="payBtn">PAID</button>
+    </div>
+
+    <!-- Loading View -->
+    <div class="container view" id="loadingView">
+        <div class="loading-container" id="loadingContent">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">SYNCING QUANTUM NODES</div>
+        </div>
+        <div class="onboard-success" id="onboardSuccess">
+            AGENT ACTIVATION COMPLETE
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginView = document.getElementById('loginView');
+        const onboardView = document.getElementById('onboardView');
+        const walletView = document.getElementById('walletView');
+        const loadingView = document.getElementById('loadingView');
+        const loadingContent = document.getElementById('loadingContent');
+        const onboardSuccess = document.getElementById('onboardSuccess');
+        const loginBtn = document.getElementById('loginBtn');
+        const onboardBtn = document.getElementById('onboardBtn');
+        const payBtn = document.getElementById('payBtn');
+        const loginMessage = document.getElementById('loginMessage');
+        const onboardMessage = document.getElementById('onboardMessage');
+        const binaryCode = document.getElementById('binaryCode');
+        
+        // Correct credentials
+        const CORRECT_USERNAME = 'marvel';
+        const CORRECT_PASSWORD = 'gotrader';
+
+        // Create binary code animation
+        function createBinaryCode() {
+            const digits = '01';
+            const columns = Math.floor(window.innerWidth / 20);
+            
+            for (let i = 0; i < columns; i++) {
+                const digit = document.createElement('div');
+                digit.className = 'binary-digit';
+                digit.textContent = digits.charAt(Math.floor(Math.random() * digits.length));
+                digit.style.left = `${i * 20}px`;
+                digit.style.top = `${-Math.random() * 100}px`;
+                digit.style.animationDuration = `${5 + Math.random() * 10}s`;
+                digit.style.animationDelay = `${Math.random() * 5}s`;
+                binaryCode.appendChild(digit);
+            }
+        }
+
+        // Switch views with transition
+        function switchView(newView) {
+            const currentActive = document.querySelector('.view.active');
+            if (currentActive) {
+                currentActive.classList.remove('active');
+                currentActive.classList.add('fadeOut');
+                setTimeout(() => {
+                    currentActive.classList.remove('fadeOut');
+                    document.getElementById(newView).classList.add('active');
+                }, 300);
+            } else {
+                document.getElementById(newView).classList.add('active');
+            }
+        }
+
+        // Login button click
+        loginBtn.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+                loginMessage.textContent = '';
+                // Add authentication animation
+                loginBtn.textContent = 'AUTHENTICATING...';
+                setTimeout(() => {
+                    switchView('onboardView');
+                    loginBtn.textContent = 'AUTHENTICATE';
+                }, 1000);
+            } else {
+                loginMessage.textContent = 'ACCESS DENIED: INVALID CREDENTIALS';
+                loginMessage.className = 'message error';
+                // Add error shake animation
+                loginView.classList.add('shake');
+                setTimeout(() => {
+                    loginView.classList.remove('shake');
+                }, 500);
+            }
+        });
+
+        // Onboard button click
+        onboardBtn.addEventListener('click', () => {
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (fullName && email && phone) {
+                onboardMessage.textContent = '';
+                // Add processing animation
+                onboardBtn.textContent = 'PROCESSING...';
+                setTimeout(() => {
+                    switchView('walletView');
+                    onboardBtn.textContent = 'INITIATE ONBOARDING';
+                }, 1000);
+            } else {
+                onboardMessage.textContent = 'ERROR: ALL FIELDS REQUIRED';
+                onboardMessage.className = 'message error';
+            }
+        });
+
+        // Pay button click
+        payBtn.addEventListener('click', () => {
+            // Change button text and disable it
+            payBtn.textContent = 'TRANSACTION CONFIRMED';
+            payBtn.disabled = true;
+            
+            // Show loading view
+            switchView('loadingView');
+            loadingContent.style.display = 'flex';
+            onboardSuccess.style.display = 'none';
+            
+            // Simulate quantum processing (10 seconds)
+            setTimeout(() => {
+                loadingContent.style.display = 'none';
+                onboardSuccess.style.display = 'block';
+                
+                // After showing success message for 3 seconds, go back to login
+                setTimeout(() => {
+                    // Reset all forms
+                    document.getElementById('username').value = '';
+                    document.getElementById('password').value = '';
+                    document.getElementById('fullName').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('phone').value = '';
+                    
+                    // Reset pay button
+                    payBtn.textContent = 'PAY';
+                    payBtn.disabled = false;
+                    
+                    // Go back to login view
+                    switchView('loginView');
+                }, 3000);
+            }, 10000);
+        });
+
+        // Allow form submission with Enter key
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                if (loginView.classList.contains('active')) {
+                    loginBtn.click();
+                } else if (onboardView.classList.contains('active')) {
+                    onboardBtn.click();
+                } else if (walletView.classList.contains('active')) {
+                    payBtn.click();
+                }
+            }
+        });
+
+        // Initialize binary code animation
+        createBinaryCode();
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            .shake {
+                animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            }
+            .fadeOut {
+                animation: fadeOut 0.3s ease forwards;
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
